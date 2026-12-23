@@ -1,6 +1,7 @@
 <!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Карточки · panda.yuyan</title>
 <!-- Аудио: Yue Tan и Chen Wang, проект audio-cmn / Shtooka, CC BY-SA (фрагменты без изменений).
-     Черты: Make Me a Hanzi (Arphic Public License). Письмо: Hanzi Writer, (c) David Chanin, MIT. -->
+     Черты: Make Me a Hanzi (Arphic Public License). Письмо: Hanzi Writer, (c) David Chanin, MIT.
+     Часть примеров: hsk3-vocabulary, hanzidrill.com, CC BY 4.0. -->
 <style>
 :root{--bg:#fffaf6;--card:#fff;--fg:#1d1a1a;--mut:#756a67;--line:#eadad3;--red:#c8231f;--soft:#fbeee9;--ok:#1a7f37;--okbg:#e6f5ea;--bad:#c5221f;--badbg:#fdecea;--grid:#efc9c4;--out:#e3d8d4}
 @media (prefers-color-scheme:dark){:root{--bg:#1b1616;--card:#251f1f;--fg:#f4eeec;--mut:#aaa09d;--line:#3e3434;--red:#ff7a70;--soft:#2f2524;--ok:#2f9e4f;--okbg:#17301f;--bad:#f28b82;--badbg:#3a1d1b;--grid:#573a37;--out:#4a3f3d}}
@@ -103,13 +104,13 @@ function voices(){try{zh=speechSynthesis.getVoices().find(v=>/^(zh|cmn)[-_]?(CN|
 voices();try{speechSynthesis.onvoiceschanged=voices}catch(e){}
 function tts(t){if(!zh)return;try{const u=new SpeechSynthesisUtterance(t.replace(/…/g,"，"));u.lang="zh-CN";u.voice=zh;u.rate=.8;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}}
 const canSay=h=>!!(SND[h]||zh);
-function say(h){au.pause();if(!SND[h])return tts(h);au.src="data:audio/mpeg;base64,"+SND[h];au.play().catch(e=>{if(e.name=="NotSupportedError")tts(h)})}
+function say(h){au.pause();if(!SND[h])return tts(h);au.src=SND[h]==1?"https://nilludba.github.io/pandayuyan/a/"+encodeURIComponent(h)+".mp3":"data:audio/mpeg;base64,"+SND[h];au.play().catch(e=>{if(e.name=="NotSupportedError")tts(h)})}
 
 /* Выбор слов */
 let tab="cards",extra=0;
 function fillSrc(){const v=$("src").value||LS.get("src","today"),n=Object.keys(srs).length,due=ALL.filter(w=>srs[w.k]&&srs[w.k][1]<=T()).length;
  $("src").innerHTML=`<option value="today">Сегодня${due?": повторить "+due:""}</option>`+(tab=="wr"?`<option value="base">Основа: ${BASE.length} простых иероглифов</option>`:"")+
- Object.keys(D).map(l=>`<option value="${l}">Урок ${l} · ${pl(D[l].length,"слово","слова","слов")}</option>`).join("")+`<option value="mine">Мои слова (${n})</option><option value="all">Все слова курса (${ALL.length})</option>`;
+ Object.keys(D).map(l=>`<option value="${l}">${l[0]=="s"?"Слова "+l.slice(1):"Урок "+l} · ${pl(D[l].length,"слово","слова","слов")}</option>`).join("")+`<option value="mine">Мои слова (${n})</option><option value="all">Все слова курса (${ALL.length})</option>`;
  $("src").value=[...$("src").options].some(o=>o.value==v)?v:"today"}
 const mineW=()=>ALL.filter(w=>srs[w.k]);
 function pool(){const v=$("src").value;if(v=="all")return ALL;if(v=="mine")return mineW();if(v=="today"){const m=mineW();return m.length>=5?m:ALL.filter(w=>w.l==LS.get("les",Object.keys(D)[0]))}return ALL.filter(w=>w.l==v)}
@@ -224,7 +225,7 @@ function startPairs(){const s=$("pairs"),ws=[];for(const x of sh(pool())){if(ws.
 /* Мои слова и перенос прогресса */
 function drawMine(){const ws=mineW().sort((a,b)=>srs[a.k][1]-srs[b.k][1]),t=T(),solid=ws.filter(w=>srs[w.k][0]>=4).length,s=$("mine");
  s.innerHTML=`<div class="meta"><span>Учу: ${ws.length} · крепко знаю: ${solid} · умею писать: ${Object.values(wsrs).filter(x=>x[0]>1).length} · дней подряд: ${day.d>=t-1?day.s:0}</span><button class="sm" id="mvb">Перенести</button></div><div id="mv" hidden><div class="hint" style="margin:0">Прогресс хранится на этом устройстве. Скопируй код и вставь его здесь же на планшете или телефоне.</div><textarea id="code" aria-label="Код прогресса"></textarea><div class="row"><button class="sm" id="cp">Скопировать код</button><button class="sm" id="ld">Загрузить вставленный</button><button class="sm" id="clr">Стереть всё</button></div></div>
- <div class="list">${ws.length?ws.map(w=>`<button data-h="${w.h}"><b lang="zh">${w.h}</b><span><i>${w.p}</i><br>${w.r}</span><small>${days(srs[w.k][1]-t)}</small></button>`).join(""):`<p class="hint">Пока пусто. Начни с вкладки «Карточки».</p>`}</div><div class="cr">Озвучка: Yue Tan, Chen Wang (audio-cmn, CC BY-SA). Черты: Make Me a Hanzi. Письмо: Hanzi Writer.</div>`;
+ <div class="list">${ws.length?ws.map(w=>`<button data-h="${w.h}"><b lang="zh">${w.h}</b><span><i>${w.p}</i><br>${w.r}</span><small>${days(srs[w.k][1]-t)}</small></button>`).join(""):`<p class="hint">Пока пусто. Начни с вкладки «Карточки».</p>`}</div><div class="cr">Озвучка: Yue Tan, Chen Wang (audio-cmn, CC BY-SA). Часть примеров: hsk3-vocabulary, hanzidrill.com (CC BY 4.0). Черты: Make Me a Hanzi. Письмо: Hanzi Writer.</div>`;
  s.querySelectorAll("[data-h]").forEach(b=>b.onclick=()=>say(b.dataset.h));
  const code=()=>JSON.stringify({k:KEY,srs,wsrs});
  $("mvb").onclick=()=>{$("mv").hidden=!$("mv").hidden;$("code").value=code()};
