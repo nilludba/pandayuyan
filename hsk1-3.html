@@ -55,12 +55,15 @@ section{flex:1;min-height:0;display:flex;flex-direction:column;gap:8px}
 .list b{font-size:20px;font-weight:600}.list i{color:var(--red);font-style:normal}.list small{color:var(--mut)}
 #mv{display:flex;flex-direction:column;gap:6px;flex:none}#mv textarea{width:100%;height:64px;font-size:12px;border-radius:10px;border:1px solid var(--line);background:var(--card);padding:8px}
 #warn{font-size:13px;background:var(--badbg);border-radius:10px;padding:6px 10px;flex:none}
+#road{flex:none;width:100%;min-height:48px;border:0;border-radius:12px;background:var(--red);color:#fff;font-weight:600;font-size:16px;padding:4px 12px}#road small{font-weight:400;font-size:13px;margin-left:8px}@media (prefers-color-scheme:dark){#road{color:#1b1616}}
+#rf{position:fixed;top:0;left:0;width:100%;height:100%;border:0;z-index:9;background:var(--bg)}
 .cr{font-size:11px;color:var(--mut);flex:none}
 @media (min-width:561px){.two{flex-direction:row;justify-content:center;gap:28px}.two>*{margin:auto 0!important;max-width:46%}.two .ex{border-top:0;border-left:1px solid var(--line);padding:6px 0 6px 28px;text-align:left}}
 @media (min-width:561px) and (min-height:700px){.w{max-height:900px}.card .hz{font-size:120px}.card .hz.m{font-size:84px}.card .hz.s{font-size:52px}.card .py{font-size:30px}.card .ru{font-size:26px}.ex{font-size:19px}.ex [lang=zh]{font-size:28px}.tile{min-height:64px;font-size:18px}}
 @media (max-width:560px){#qc .ex{display:none}.tabs button{font-size:13px;padding:9px 0}.hz{font-size:64px}#wr{flex-direction:column;align-items:center}#side{display:contents}#side>*{order:2}#wr #pad{order:1}#side #wd{order:0;display:flex;gap:10px;align-items:baseline;max-width:100%;white-space:nowrap;overflow:hidden}#side #wd .hz{font-size:26px}#wd .py{font-size:17px}#wd .ru{overflow:hidden;text-overflow:ellipsis}.steps,#side .btns{width:100%}#side .btns button{min-height:44px}#wr{gap:6px}#msg{line-height:22px}}
 @media (max-width:560px) and (max-height:560px){.two .hz,.two .hz.m,.two .hz.s{font-size:40px}.two .py{font-size:18px}.two .ru{font-size:16px}.two .ex{margin-top:6px;padding-top:6px;font-size:14px}.two .ex [lang=zh]{font-size:18px}}
 </style></head><body><div class="w">
+<button id="road">🎧 <span>В дороге</span><small></small></button>
 <div class="tabs"><button data-t="cards">Карточки</button><button data-t="wr">Писать</button><button data-t="quiz">Тест</button><button data-t="pairs">Пары</button><button data-t="mine">Мои слова</button></div>
 <div id="warn" hidden>Этот браузер не сохраняет прогресс. Выключи режим инкогнито или открой карточки в другом браузере.</div>
 <div class="bar"><select id="src" aria-label="Какие слова учить"></select><select id="dir" aria-label="Что на лицевой стороне"><option value="h">中 → рус</option><option value="r">рус → 中</option><option value="a">На слух</option></select></div>
@@ -485,9 +488,18 @@ function tts(t){if(!zh)return;try{const u=new SpeechSynthesisUtterance(t.replace
 const canSay=h=>!!(SND[h]||zh);
 function say(h){au.pause();if(!SND[h])return tts(h);au.src=SND[h]==1?"https://nilludba.github.io/pandayuyan/a/"+encodeURIComponent(h)+".mp3":"data:audio/mpeg;base64,"+SND[h];au.play().catch(e=>{if(e.name=="NotSupportedError")tts(h)})}
 
+/* Урок, в который вставлена страница: ?l=3. В самом Notion страница одна на весь курс, поэтому прогресс общий */
+const LN=(/[?&]l=(\d+)/.exec(location.search)||[])[1];if(D[LN])LS.set("les",LN);
+/* В дороге: та же память браузера, поэтому слова общие с карточками */
+const road=()=>LN||LS.get("les",Object.keys(D).find(k=>/^\d+$/.test(k))),roadN=()=>/^\d+$/.test(road())?road():Object.keys(D).find(k=>/^\d+$/.test(k));
+$("road").hidden=!/^https?:$/.test(location.protocol);if("serviceWorker"in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});
+$("road").onclick=()=>{au.pause();clearTimeout(tm);const f=document.createElement("iframe");f.id="rf";f.title="В дороге";f.allow="autoplay; fullscreen; microphone; screen-wake-lock";f.src="doroga.html?les="+(KEY=="pyA"?"a":"b")+roadN();document.body.appendChild(f)};
+window.roadClose=()=>{const f=$("rf");if(f)f.remove();srs=LS.get("srs",{});day=LS.get("day",day);show(tab)};
+addEventListener("storage",e=>{if(e.key==KEY+"srs")srs=LS.get("srs",{});if(e.key==KEY+"wsrs")wsrs=LS.get("wsrs",{});if(e.key==KEY+"day")day=LS.get("day",day)});
+
 /* Выбор слов */
 let tab="cards",extra=0;
-function fillSrc(){const v=$("src").value||LS.get("src","today"),n=Object.keys(srs).length,due=ALL.filter(w=>srs[w.k]&&srs[w.k][1]<=T()).length;
+function fillSrc(){$("road").querySelector("small").textContent="урок "+roadN()+": слова и диалог на слух";const v=$("src").value||(D[LN]?LN:LS.get("src","today")),n=Object.keys(srs).length,due=ALL.filter(w=>srs[w.k]&&srs[w.k][1]<=T()).length;
  $("src").innerHTML=`<option value="today">Сегодня${due?": повторить "+due:""}</option>`+(tab=="wr"?`<option value="base">Основа: ${BASE.length} простых иероглифов</option>`:"")+
  Object.keys(D).map(l=>`<option value="${l}">${l[0]=="s"?"Слова "+l.slice(1)+(TT[l]?" · "+TT[l]:""):"Урок "+l} · ${pl(D[l].length,"слово","слова","слов")}</option>`).join("")+`<option value="mine">Мои слова (${n})</option><option value="all">Все слова курса (${ALL.length})</option>`;
  $("src").value=[...$("src").options].some(o=>o.value==v)?v:"today"}

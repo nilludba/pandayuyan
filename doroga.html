@@ -1,5 +1,5 @@
-<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Китайский в дороге · panda.yuyan</title>
-<link rel="manifest" href="app.webmanifest"><link rel="apple-touch-icon" href="icon-180.png"><meta name="theme-color" content="#fffaf6" media="(prefers-color-scheme:light)"><meta name="theme-color" content="#14100f" media="(prefers-color-scheme:dark)">
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>В дороге · panda.yuyan</title>
+<link rel="apple-touch-icon" href="icon-180.png"><meta name="theme-color" content="#fffaf6" media="(prefers-color-scheme:light)"><meta name="theme-color" content="#14100f" media="(prefers-color-scheme:dark)">
 <!-- Записи отдельных слов: Yue Tan и Chen Wang, audio-cmn / Shtooka, CC BY-SA (громкость выровнена). Остальной китайский: Kokoro (Apache 2.0). Русский: Piper, голос dmitri (CC0). Часть примеров: hsk3-vocabulary, hanzidrill.com, CC BY 4.0. -->
 <style>
 :root{--bg:#fffaf6;--card:#fff;--fg:#1d1a1a;--mut:#6d625f;--line:#eadad3;--red:#c8231f;--on:#fff;--soft:#fbeee9}
@@ -17,7 +17,7 @@ h1{font-size:28px;line-height:1.15;margin:4px 0 14px}h2{font-size:18px;margin:22
 .seg{display:flex;gap:4px;background:var(--soft);padding:4px;border-radius:14px;margin:12px 0}
 .seg button{flex:1;border:0;background:none;padding:12px 4px;font-weight:600;color:var(--mut);border-radius:11px}
 .seg button.on{background:var(--card);color:var(--fg);box-shadow:0 1px 3px rgba(0,0,0,.15)}
-.lv button{padding:12px 0;font-size:16px}
+#home>.top{margin-bottom:12px}#nos{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.01;pointer-events:none}
 .set{display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:14px 16px;margin-bottom:8px;min-height:64px}
 .set b{display:block;font-weight:600}.set span{flex:1;min-width:0}.set small{color:var(--mut);font-size:15px}.set i{font-style:normal;color:var(--red);font-size:22px;width:26px;text-align:center}
 /* экран в дороге */
@@ -39,17 +39,13 @@ h1{font-size:28px;line-height:1.15;margin:4px 0 14px}h2{font-size:18px;margin:22
 #err{background:var(--soft);border-radius:12px;padding:12px 14px;margin:10px 0}
 </style></head><body>
 <div class="w" id="home">
-<a href="index.html">‹ Все разделы</a>
-<h1>Китайский в дороге</h1>
-<button id="go" class="main"></button>
+<div class="top"><button id="bk" aria-label="Назад к карточкам">‹</button><div><b id="lt"></b><small>В дороге: слушай и говори вслух, руки свободны</small></div></div>
+<button id="go" class="main" hidden></button>
 <div id="err" role="alert" hidden></div>
-<div class="seg" id="mode" role="group" aria-label="Что делать"><button data-m="learn">Учить</button><button data-m="recall">Вспоминать</button><button data-m="text">Диалоги</button><button data-m="voice">Говорить</button></div>
-<div class="mut" id="mh"></div>
-<div class="seg lv" id="lv" role="group" aria-label="Уровень HSK"></div>
 <div id="list"></div>
-<button id="dl" class="set"></button>
+<div class="mut" id="mh">Слова отсюда и из карточек общие: что услышал здесь, то вернётся на повторение и там.</div>
 </div>
-<div id="pl" hidden>
+<div id="pl" hidden><video id="nos" muted loop playsinline aria-hidden="true" src="data:video/mp4;base64,AAAAIGZ0eXBpc29tAAACAGlzb21pc28yYXZjMW1wNDEAAAQjbW9vdgAAAGxtdmhkAAAAAAAAAAAAAAAAAAAD6AAAD6AAAQAAAQAAAAAAAAAAAAAAAAEAAAAAAAAAAAAAAAAAAAABAAAAAAAAAAAAAAAAAABAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAgAAA010cmFrAAAAXHRraGQAAAADAAAAAAAAAAAAAAABAAAAAAAAD6AAAAAAAAAAAAAAAAAAAAAAAAEAAAAAAAAAAAAAAAAAAAABAAAAAAAAAAAAAAAAAABAAAAAAUAAAAFAAAAAAAAkZWR0cwAAABxlbHN0AAAAAAAAAAEAAA+gAAAQAAABAAAAAALFbWRpYQAAACBtZGhkAAAAAAAAAAAAAAAAAAAoAAAAoABVxAAAAAAALWhkbHIAAAAAAAAAAHZpZGUAAAAAAAAAAAAAAABWaWRlb0hhbmRsZXIAAAACcG1pbmYAAAAUdm1oZAAAAAEAAAAAAAAAAAAAACRkaW5mAAAAHGRyZWYAAAAAAAAAAQAAAAx1cmwgAAAAAQAAAjBzdGJsAAAAwHN0c2QAAAAAAAAAAQAAALBhdmMxAAAAAAAAAAEAAAAAAAAAAAAAAAAAAAAAAUABQABIAAAASAAAAAAAAAABFUxhdmM2MC4zMS4xMDIgbGlieDI2NAAAAAAAAAAAAAAAGP//AAAANmF2Y0MBZAAV/+EAGWdkABWs2UFApsBEAAADAAQAAAMAKDxYtlgBAAZo6+PLIsD9+PgAAAAAEHBhc3AAAAABAAAAAQAAABRidHJ0AAAAAAAACHwAAAh8AAAAGHN0dHMAAAAAAAAAAQAAABQAAAgAAAAAFHN0c3MAAAAAAAAAAQAAAAEAAACoY3R0cwAAAAAAAAATAAAAAQAAEAAAAAABAAAoAAAAAAEAABAAAAAAAQAAAAAAAAABAAAIAAAAAAEAACgAAAAAAQAAEAAAAAABAAAAAAAAAAEAAAgAAAAAAQAAKAAAAAABAAAQAAAAAAEAAAAAAAAAAQAACAAAAAABAAAoAAAAAAEAABAAAAAAAQAAAAAAAAABAAAIAAAAAAEAACAAAAAAAgAACAAAAAAcc3RzYwAAAAAAAAABAAAAAQAAABQAAAABAAAAZHN0c3oAAAAAAAAAAAAAABQAAAL3AAAAEQAAAA8AAAAPAAAADwAAABcAAAARAAAADwAAAA8AAAAXAAAAEQAAAA8AAAAPAAAAFwAAABEAAAAPAAAADwAAABcAAAARAAAADwAAABRzdGNvAAAAAAAAAAEAAARTAAAAYnVkdGEAAABabWV0YQAAAAAAAAAhaGRscgAAAAAAAAAAbWRpcmFwcGwAAAAAAAAAAAAAAAAtaWxzdAAAACWpdG9vAAAAHWRhdGEAAAABAAAAAExhdmY2MC4xNi4xMDEAAAAIZnJlZQAABEZtZGF0AAACrQYF//+p3EXpvebZSLeWLNgg2SPu73gyNjQgLSBjb3JlIDE2NCByMzEwOCAzMWUxOWY5IC0gSC4yNjQvTVBFRy00IEFWQyBjb2RlYyAtIENvcHlsZWZ0IDIwMDMtMjAyMyAtIGh0dHA6Ly93d3cudmlkZW9sYW4ub3JnL3gyNjQuaHRtbCAtIG9wdGlvbnM6IGNhYmFjPTEgcmVmPTMgZGVibG9jaz0xOjA6MCBhbmFseXNlPTB4MzoweDExMyBtZT1oZXggc3VibWU9NyBwc3k9MSBwc3lfcmQ9MS4wMDowLjAwIG1peGVkX3JlZj0xIG1lX3JhbmdlPTE2IGNocm9tYV9tZT0xIHRyZWxsaXM9MSA4eDhkY3Q9MSBjcW09MCBkZWFkem9uZT0yMSwxMSBmYXN0X3Bza2lwPTEgY2hyb21hX3FwX29mZnNldD0tMiB0aHJlYWRzPTYgbG9va2FoZWFkX3RocmVhZHM9MSBzbGljZWRfdGhyZWFkcz0wIG5yPTAgZGVjaW1hdGU9MSBpbnRlcmxhY2VkPTAgYmx1cmF5X2NvbXBhdD0wIGNvbnN0cmFpbmVkX2ludHJhPTAgYmZyYW1lcz0zIGJfcHlyYW1pZD0yIGJfYWRhcHQ9MSBiX2JpYXM9MCBkaXJlY3Q9MSB3ZWlnaHRiPTEgb3Blbl9nb3A9MCB3ZWlnaHRwPTIga2V5aW50PTI1MCBrZXlpbnRfbWluPTUgc2NlbmVjdXQ9NDAgaW50cmFfcmVmcmVzaD0wIHJjX2xvb2thaGVhZD00MCByYz1jcmYgbWJ0cmVlPTEgY3JmPTIzLjAgcWNvbXA9MC42MCBxcG1pbj0wIHFwbWF4PTY5IHFwc3RlcD00IGlwX3JhdGlvPTEuNDAgYXE9MToxLjAwAIAAAABCZYiEABT//vfHT8Cm6twiy51FPSEwitj6SCi9WOzQMnUACCFNg/erjNxO9hoIWAAAQUH/HFspks3iwkmoAAADAJaBAAAADUGaJGxBP/61KoAAARsAAAALQZ5CeIIfAAADAWUAAAALAZ5hdEP/AAADAxYAAAALAZ5jakP/AAADAxcAAAATQZpoSahBaJlMCCf//rUqgAABGwAAAA1BnoZFESwQ/wAAAwFlAAAACwGepXRD/wAAAwMXAAAACwGep2pD/wAAAwMWAAAAE0GarEmoQWyZTAgn//61KoAAARsAAAANQZ7KRRUsEP8AAAMBZQAAAAsBnul0Q/8AAAMDFgAAAAsBnutqQ/8AAAMDFgAAABNBmvBJqEFsmUwIJf/+tSqAAAEbAAAADUGfDkUVLBD/AAADAWUAAAALAZ8tdEP/AAADAxcAAAALAZ8vakP/AAADAxYAAAATQZszSahBbJlMCH///qmWAAAImAAAAA1Bn1FFFSwQ/wAAAwFlAAAACwGfcmpD/wAAAwMW"></video>
 <div class="top"><button id="x" aria-label="Назад к списку">‹</button><div><b id="tt"></b><small id="nn"></small></div></div>
 <div id="scr" aria-live="off"><div id="ph"></div><div id="py"></div><div id="hz" lang="zh"></div><div id="ru"></div></div>
 <div class="bar" aria-hidden="true"><i id="pg"></i></div>
@@ -70,9 +66,14 @@ const $=s=>document.getElementById(s),F=.024,FB=144;
 const LS={get(k,d){try{const v=JSON.parse(localStorage.getItem(k));return v==null?d:v}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 const pl=(n,a,b,c)=>n+" "+(n%10==1&&n%100!=11?a:n%10>1&&n%10<5&&(n%100<10||n%100>20)?b:c);
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-const MODES={learn:"Китайский, пауза на повтор, перевод, пример. После каждых пяти слов быстрая проверка.",recall:"Слышишь русский, говоришь по-китайски, потом слышишь ответ.",text:"Сначала весь диалог, потом по фразам с переводом и паузой, потом снова целиком.",voice:"Скажи слово и сравни с диктором на слух и по линии тона. Не для руля: здесь надо смотреть на экран."};
-let CAT=[],st=LS.get("pyRoad",{m:"learn",l:1,sp:1,last:null,done:{}}),cur=null,nextUp=null,au=$("au"),lock=null;
-const save=()=>LS.set("pyRoad",st),name=c=>(c[2]=="t"?"Слова ":"Урок ")+c[3];
+/* Страница живёт внутри карточек урока. les: a3 = HSK 1–3 урок 3, b5 = HSK 4–6 урок 5 */
+const par=new URLSearchParams(location.search),LES=/^[ab]\d+$/.test(par.get("les"))?par.get("les"):"a1",LN=+LES.slice(1),VO=par.has("v");
+if(top===window&&!VO)location.replace(LES[0]=="a"?"hsk1-3.html":"hsk4-6.html");
+let CAT=[],Q=[],st=LS.get("pyRoad",{}),cur=null,nextUp=null,au=$("au"),lock=null;st.sp=st.sp||1;st.pos=st.pos||{};st.done=st.done||{};
+const save=()=>LS.set("pyRoad",st),name=c=>(c[2]=="t"?"Слова ":"Урок ")+c[3],has=id=>CAT.some(c=>c[0]==id),pos=(i,t)=>{st.pos[LES]={i,t};save()};
+/* Урок, потом слова на сегодня, потом прошлые уроки: дорожка не кончается */
+const dia=n=>(LES[0]=="a"?"d":"dh4-")+n;function plan(){Q=[[LES,"learn"],[dia(LN),"text"],[LES,"recall"],["mine","recall"]];for(let n=LN-1;n>0;n--)Q.push([LES[0]+n,"recall"],[dia(n),"text"]);Q=Q.filter(q=>q[0]=="mine"||has(q[0]))}
+const after=i=>{for(let k=1;k<=Q.length;k++){const j=(i+k)%Q.length;if(Q[j][0]!="mine"||due().length)return j}return i};
 const fail=t=>{$("err").hidden=!t;$("err").textContent=t||""};
 
 /* Наборы: один mp3 на набор, внутри кадры по 24 мс, поэтому дорожку можно склеить прямо в телефоне. Так она играет и с погашенным экраном: таймеров нет. */
@@ -85,8 +86,8 @@ function build(items,mode,sl){const seg=[],parts=[];let t=0;
  const add=(c,i,ph,v)=>{if(!c)return;seg.push({t,i,ph,v});parts.push(c);t+=len(c)};
  const gap=(s,i,ph,v)=>{const n=Math.round(s/F);if(ph)seg.push({t,i,ph,v});for(let k=n;k>0;k-=sl.length/FB)parts.push(k*FB<sl.length?sl.subarray(0,k*FB):sl);t+=n*F};
  const learn=(x,i)=>{if(x.H){add(x.H,i,"Слушай","w");gap(len(x.H)+1.1,i,"Повтори вслух","w");add(x.R,i,"Перевод","w");gap(.4);add(x.H,i,"Слушай","w");gap(len(x.H)+1.1,i,"Повтори вслух","w")}else{add(x.R,i,"Новое слово","w");gap(.8)}
-  if(x.E){add(x.E,i,"Пример","e");gap(.5);add(x.ER,i,"Пример","e");gap(.5);add(x.E,i,"Пример","e")}gap(1.3)};
- const rec=(x,i)=>{const c=x.H||x.E,q=x.H?x.R:x.ER,v=x.H?"w":"e";if(!c)return;add(q,i,"Скажи по-китайски",v+"?");gap(len(c)+2.2,i,"Скажи по-китайски",v+"?");add(c,i,"Ответ",v);gap(len(c)+.7,i,"Повтори вслух",v);add(c,i,"Ответ",v);gap(1)};
+  if(x.E){add(x.E,i,"Пример","e");gap(.5);add(x.ER,i,"Пример","e");gap(.5);add(x.E,i,"Пример","e")}if(seg.length)seg[seg.length-1].f=1;gap(1.3)};
+ const rec=(x,i)=>{const c=x.H||x.E,q=x.H?x.R:x.ER,v=x.H?"w":"e";if(!c)return;add(q,i,"Скажи по-китайски",v+"?");gap(len(c)+2.2,i,"Скажи по-китайски",v+"?");add(c,i,"Ответ",v);gap(len(c)+.7,i,"Повтори вслух",v);add(c,i,"Ответ",v);seg[seg.length-1].f=2;gap(1)};
  const all=()=>{items.forEach((x,i)=>{add(x.E,i,"Слушай","e");gap(.45)});gap(1.4)};
  gap(.4,0,"Слушай",mode=="recall"?"w?":mode=="text"?"e":"w");
  if(mode=="text"){all();items.forEach((x,i)=>{add(x.E,i,"Слушай","e");gap(len(x.E)*1.15+.9,i,"Повтори вслух","e");add(x.ER,i,"Перевод","e");gap(.5);add(x.E,i,"Слушай","e");gap(1.1)});all()}
@@ -98,24 +99,31 @@ function build(items,mode,sl){const seg=[],parts=[];let t=0;
 const day=()=>{const d=new Date();return Math.floor((d-d.getTimezoneOffset()*6e4)/864e5)};
 let KEYS=null;const keys=()=>KEYS||(KEYS=fetch("p/keys.json").then(r=>r.json()).catch(e=>{KEYS=null;throw e}));
 const srs=()=>({A:LS.get("pyAsrs",{})||{},B:LS.get("pyBsrs",{})||{}});
-const mineN=()=>{const s=srs();return Object.keys(s.A).length+Object.keys(s.B).length};
-async function mineItems(){const K=await keys(),s=srs(),a=[];for(const c of"AB")for(const k in s[c])if(K[c][k])a.push([s[c][k][1],K[c][k]]);a.sort((x,y)=>x[0]-y[0]);
- const pick=a.slice(0,20).map(x=>x[1]);return Promise.all(pick.map(async([id,i])=>(await pack(id))[i]))}
+let KEYS2={A:{},B:{}};const kr=keys().then(k=>KEYS2=k).catch(()=>{});
+const due=()=>{const s=srs(),t=day(),a=[];for(const c of"AB")for(const k in s[c])if(KEYS2[c][k]&&s[c][k][1]<=t)a.push([s[c][k][1],KEYS2[c][k]]);return a.sort((x,y)=>x[0]-y[0])};
+const mineItems=()=>Promise.all(due().slice(0,20).map(async x=>(await pack(x[1][0]))[x[1][1]]));
 function keyOf(x){for(const c of"AB")for(const k in KEYS2[c])if(KEYS2[c][k][0]==x.id&&KEYS2[c][k][1]==x.n)return[c,k]}
-let KEYS2={A:{},B:{}};keys().then(k=>KEYS2=k).catch(()=>{});
+/* Те же коробки, что в карточках. На слух слово растёт только до недели: дальше его надо узнать в карточках */
+const IV=[0,1,3,7,16,35,90],bad={};
+function touch(c){const t=day(),d=LS.get("py"+c+"day",{d:0,n:0,s:0});if(d.d!=t)LS.set("py"+c+"day",{d:t,n:0,s:d.d==t-1?d.s+1:1})}
+function heard(s){const x=cur.items[s.i],k=s.f&&x.h&&keyOf(x);if(!k||k.join()in bad)return;const a=srs()[k[0]],o=a[k[1]],t=day();
+ if(s.f==1){if(o)return;a[k[1]]=[0,t]}else{if(o&&o[1]>t)return;const b=o?o[0]:0,n=Math.min(b+1,Math.max(b,3));a[k[1]]=[n,t+IV[n]]}
+ LS.set("py"+k[0]+"srs",a);touch(k[0])}
 
-async function load(id,mode){const c=CAT.find(c=>c[0]==id),items=id=="mine"?await mineItems():await pack(id);
- if(!items.length)throw Error("Здесь пока пусто");return{id,mode,items,title:c?name(c)+" · "+c[4]:"Мои слова",...build(items,mode,await sil())}}
-const follow=(id,mode)=>{const l=CAT.filter(c=>mode=="text"?c[2]=="d":c[2]!="d"),i=l.findIndex(c=>c[0]==id);return i<0?null:(l[i+1]||null)};
+async function load(i){const[id,mode]=Q[i],c=CAT.find(c=>c[0]==id),items=id=="mine"?await mineItems():await pack(id);
+ if(!items.length)throw Error("пусто");return{i,id,mode,items,title:c?name(c)+" · "+c[4]:"Слова на сегодня",...build(items,mode,await sil())}}
 
-let loading=false;async function play(id,mode,ready){fail("");
- try{if(!ready){loading=true;if(!au.src)au.src="p/silence.mp3";au.play().catch(()=>{});$("go").disabled=true}/* касание разрешает звук ещё до загрузки */
-  const n=ready||await load(id,mode);if(cur&&cur.url!=n.url)URL.revokeObjectURL(cur.url);cur=n;nextUp=null;loading=false;
+let loading=false,pk=0,pt=0;async function play(i,ready){fail("");
+ try{if(!ready){loading=true;if(!au.src)au.src="p/silence.mp3";au.play().catch(()=>{});full();$("go").disabled=true}/* касание разрешает звук ещё до загрузки */
+  const n=ready||await load(i);if(cur&&cur.url!=n.url)URL.revokeObjectURL(cur.url);cur=n;nextUp=null;loading=false;pk=pt=0;
   au.src=cur.url;au.defaultPlaybackRate=au.playbackRate=st.sp;$("home").hidden=true;$("pl").hidden=false;
-  const from=st.last&&st.last.id==id&&st.last.m==mode&&!ready?st.last.t:0;if(from>5&&from<cur.dur-10){au.addEventListener("loadedmetadata",()=>{au.currentTime=from},{once:true})}
-  st.last={id,m:mode,t:0,title:cur.title};save();lastSeg=-1;draw();await au.play().catch(()=>{});awake()}
- catch(e){fail(e.message=="Здесь пока пусто"?"Здесь пока пусто: сначала начни учить слова в карточках или отметь трудное слово в дороге.":"Не получилось загрузить. Проверь интернет и нажми ещё раз.")}
+  const p=st.pos[LES],from=!ready&&p&&p.i==i&&cur.id!="mine"?p.t:0;if(from>5&&from<cur.dur-10)au.addEventListener("loadedmetadata",()=>{au.currentTime=from},{once:true});
+  pos(i,from);lastSeg=-1;draw();await au.play().catch(()=>{});awake();
+  Q.slice(0,3).forEach(q=>pack(q[0]).catch(()=>{}))}/* весь урок заранее: связь в дороге пропадает */
+ catch(e){loading=false;if(e.message=="пусто"&&Q.length>1)return play(after(i));fail("Не получилось загрузить. Проверь интернет и нажми ещё раз.")}
  loading=false;$("go").disabled=false}
+/* На весь экран: внутри Notion окошко маленькое */
+function full(){const d=document.documentElement;if(top!==window&&d.requestFullscreen&&matchMedia("(pointer:coarse)").matches)d.requestFullscreen().catch(()=>{})}
 
 let lastSeg=-1;const segAt=t=>{let a=0,b=cur.seg.length-1;while(a<b){const m=a+b+1>>1;cur.seg[m].t<=t+.02?a=m:b=m-1}return a};
 function draw(){if(!cur)return;const k=segAt(au.currentTime);$("pg").style.width=100*au.currentTime/cur.dur+"%";if(k==lastSeg)return;lastSeg=k;
@@ -125,39 +133,37 @@ function draw(){if(!cur)return;const k=segAt(au.currentTime);$("pg").style.width
  $("py").textContent=ask?"":w?x.p:x.ep;$("ru").textContent=w?x.r:x.er;$("py").className=$("ru").className=w?"":"s";
  hard();if("mediaSession"in navigator&&window.MediaMetadata)navigator.mediaSession.metadata=new MediaMetadata({title:ask?(w?x.r:x.er):z+(w?"  "+x.p:""),artist:ask?"Скажи по-китайски":w?x.r:x.er,album:cur.title,artwork:[{src:new URL("icon-512.png",location.href).href,sizes:"512x512",type:"image/png"}]})}
 /* Следующий набор готовим заранее, чтобы он начался и с погашенным экраном */
-let preparing=null;async function prep(){if(!cur||nextUp||preparing||au.currentTime<cur.dur*.4)return;const c=follow(cur.id,cur.mode);if(!c)return;const from=cur;preparing=c[0];try{const n=await load(c[0],cur.mode);if(cur==from)nextUp=n;else URL.revokeObjectURL(n.url)}catch(e){}preparing=null}
-let saved=0;au.ontimeupdate=()=>{if(!cur||loading)return;draw();prep();if(Math.abs(au.currentTime-saved)>5){saved=au.currentTime;st.last={id:cur.id,m:cur.mode,t:saved,title:cur.title};save()}};
-au.onended=()=>{if(!cur||loading)return;st.done[cur.mode+cur.id]=1;st.last.t=0;save();if(nextUp)play(nextUp.id,nextUp.mode,nextUp);else{const c=follow(cur.id,cur.mode);if(c)play(c[0],cur.mode);else{au.currentTime=0;au.play().catch(()=>{})}}};
+let preparing=false;async function prep(){if(!cur||nextUp||preparing||au.currentTime<cur.dur*.4)return;const j=after(cur.i);if(Q[j][0]=="mine")return;const from=cur;preparing=true;try{const n=await load(j);if(cur==from)nextUp=n;else URL.revokeObjectURL(n.url)}catch(e){}preparing=false}
+/* Засчитываем только то, что прозвучало подряд, а не перемотку */
+function track(){const t=au.currentTime,k=segAt(t);if(k>pk&&t-pt<8)for(let j=pk;j<k;j++)heard(cur.seg[j]);pk=k;pt=t}
+let saved=0;au.ontimeupdate=()=>{if(!cur||loading)return;if(!au.seeking)track();draw();prep();if(Math.abs(au.currentTime-saved)>5){saved=au.currentTime;pos(cur.i,saved)}};
+au.onended=()=>{if(!cur||loading)return;if(cur.dur-pt<8)for(let j=pk;j<cur.seg.length;j++)heard(cur.seg[j]);st.done[Q[cur.i].join()]=day();const j=after(cur.i);pos(j,0);if(nextUp&&nextUp.i==j)play(j,nextUp);else play(j)};
 const ic=()=>{$("pp").innerHTML=au.paused?'<svg viewBox="0 0 24 24"><path d="M6 4v16l14-8z"/></svg>':'<svg viewBox="0 0 24 24"><path d="M5 4h5v16H5zM14 4h5v16h-5z"/></svg>';$("pp").setAttribute("aria-label",au.paused?"Играть":"Пауза")};
 au.onplay=au.onpause=ic;ic();
 const toggle=()=>{if(au.paused){au.play().catch(()=>{});awake()}else au.pause()};
 function step(d){if(!cur)return;const k=segAt(au.currentTime),i=cur.seg[k].i;let a=k;while(a>0&&cur.seg[a-1].i==i)a--;
  if(d>0){let b=k;while(b<cur.seg.length&&cur.seg[b].i==i)b++;if(b>=cur.seg.length)return void(au.currentTime=Math.max(0,cur.dur-.1));a=b}
  else if(au.currentTime-cur.seg[a].t<2.5&&a>0){a--;const j=cur.seg[a].i;while(a>0&&cur.seg[a-1].i==j)a--}
- au.currentTime=cur.seg[a].t+.01;lastSeg=-1;draw();if(au.paused)toggle()}
-async function awake(){try{if(navigator.wakeLock&&!document.hidden)lock=await navigator.wakeLock.request("screen")}catch(e){}}
+ au.currentTime=pt=cur.seg[a].t+.01;pk=a;lastSeg=-1;draw();if(au.paused)toggle()}
+async function awake(){if(document.hidden)return;try{lock=await navigator.wakeLock.request("screen")}catch(e){$("nos").play().catch(()=>{})}}/* во вставке блокировка сна бывает запрещена: экран держит невидимое видео */
 document.addEventListener("visibilitychange",()=>{if(!document.hidden&&!au.paused)awake()});
 if("mediaSession"in navigator)for(const[k,f]of[["play",toggle],["pause",()=>au.pause()],["nexttrack",()=>step(1)],["previoustrack",()=>step(-1)]])try{navigator.mediaSession.setActionHandler(k,f)}catch(e){}
 $("pp").onclick=toggle;$("nx").onclick=()=>step(1);$("pv").onclick=()=>step(-1);
-$("x").onclick=()=>{au.pause();if(lock)lock.release().catch(()=>{});if(cur){st.last={id:cur.id,m:cur.mode,t:au.currentTime,title:cur.title};save()}$("pl").hidden=true;$("home").hidden=false;home()};
+const leave=()=>{au.pause();$("nos").pause();if(lock)lock.release().catch(()=>{});if(cur)pos(cur.i,au.currentTime);if(document.fullscreenElement)document.exitFullscreen().catch(()=>{});$("pl").hidden=true;$("home").hidden=false;home()};$("x").onclick=leave;
+$("bk").onclick=()=>{if(top===window)location.href="index.html";else parent.roadClose&&parent.roadClose()};
 $("sp").onclick=()=>{st.sp={1:1.2,1.2:.8,.8:1}[st.sp]||1;au.defaultPlaybackRate=au.playbackRate=st.sp;save();speed()};
 const speed=()=>$("sp").textContent="Скорость "+({1:"обычная",1.2:"быстрая",.8:"медленная"}[st.sp]);speed();
-/* Трудное слово: уходит в карточки, в «Сегодня» */
-function hard(){const x=cur&&cur.items[cur.seg[Math.max(0,lastSeg)].i];$("hd").hidden=!x||!x.h;if(!x||!x.h)return;const k=keyOf(x),s=k&&srs()[k[0]][k[1]],on=!!s&&s[0]==0;$("hd").textContent=on?"Трудное ✓":"Трудное слово";$("hd").className=on?"on":"";$("hd").onclick=()=>{if(!k)return;const a=srs()[k[0]];if(on)delete a[k[1]];else a[k[1]]=[0,day()];LS.set("py"+k[0]+"srs",a);hard()}}
+/* Не помню: слово вернётся сегодня же, здесь и в карточках */
+function hard(){const x=cur&&cur.items[cur.seg[Math.max(0,lastSeg)].i],k=x&&x.h&&keyOf(x);$("hd").hidden=!k;if(!k)return;const id=k.join(),on=id in bad;$("hd").textContent=on?"Повторим ещё ✓":"Не помню";$("hd").className=on?"on":"";
+ $("hd").onclick=()=>{const a=srs()[k[0]];if(on){if(bad[id])a[k[1]]=bad[id];else delete a[k[1]];delete bad[id]}else{bad[id]=a[k[1]]||0;a[k[1]]=[0,day()]}LS.set("py"+k[0]+"srs",a);hard()}}
 
-/* Список */
-function home(){document.querySelectorAll("#mode button").forEach(b=>{b.className=b.dataset.m==st.m?"on":"";b.setAttribute("aria-pressed",b.dataset.m==st.m)});$("mh").textContent=MODES[st.m];
- $("lv").innerHTML=[1,2,3,4,5,6].map(l=>`<button data-l="${l}" class="${l==st.l?"on":""}" aria-pressed="${l==st.l}">HSK ${l}</button>`).join("");
- const L=CAT.filter(c=>c[1]==st.l&&(st.m=="text")==(c[2]=="d")),row=c=>`<button class="set" data-id="${c[0]}"><span><b>${esc(name(c)+" · "+c[4])}</b><small>${c[2]=="d"?pl(c[5],"фраза","фразы","фраз"):pl(c[5],"слово","слова","слов")}</small></span><i>${st.done[st.m+c[0]]?"✓":"▶"}</i></button>`;
- const n=mineN(),mine=st.m!="text"&&n?`<button class="set" data-id="mine"><span><b>Мои слова</b><small>${pl(Math.min(n,20),"слово","слова","слов")}: трудные и из карточек</small></span><i>▶</i></button>`:"";
- const u=L.filter(c=>c[2]!="t"),t=L.filter(c=>c[2]=="t");$("list").innerHTML=(L.length?"":`<p class="mut">Слова этого уровня ещё озвучиваются, скоро появятся.</p>`)+mine+(u.length?`<h2>${st.m=="text"?"Диалоги уроков":"Слова уроков"}</h2>`+u.map(row).join(""):"")+(t.length?`<h2>Слова по темам</h2>`+t.map(row).join(""):"");
- const f=CAT[0],la=st.last;$("go").hidden=!f;if(f)$("go").innerHTML=la?`▶ Продолжить<small>${esc(la.title)}</small>`:`▶ Начать<small>${esc(name(f)+" · "+f[4])}</small>`;$("go").onclick=()=>la?play(la.id,la.m):play(f[0],"learn");
- const lv=CAT.filter(c=>c[1]==st.l),mb=Math.round(lv.reduce((a,c)=>a+c[6],0)),dn=(st.dl||{})[st.l];$("dl").hidden=!lv.length||!("caches"in window);$("dl").innerHTML=`<span><b>${dn?"HSK "+st.l+" есть в телефоне":"Скачать HSK "+st.l+" в телефон"}</b><small>${dn?"Работает без интернета":mb+" МБ, потом работает без интернета"}</small></span><i>${dn?"✓":"↓"}</i>`}
-$("mode").onclick=e=>{const m=e.target.dataset.m;if(m){st.m=m;save();home()}};
-$("lv").onclick=e=>{const l=e.target.dataset.l;if(l){st.l=+l;save();home()}};
-$("list").onclick=e=>{const b=e.target.closest("[data-id]");if(b)st.m=="voice"?voice(b.dataset.id):play(b.dataset.id,st.m)};
-let dling=false;$("dl").onclick=async()=>{if(dling)return;dling=true;const l=st.l,b=$("dl").querySelector("b");try{const c=await caches.open("packs1"),S=CAT.filter(x=>x[1]==l),u=["p/cat.json","p/keys.json","p/silence.mp3",...S.flatMap(x=>files(x[0]))];
- for(let i=0;i<u.length;i++){if(!await c.match(u[i]))await c.add(u[i]);b.textContent=`Скачиваю HSK ${l}: ${Math.round(100*(i+1)/u.length)}%`}st.dl={...(st.dl||{}),[l]:1};save();fail("")}catch(e){fail("Скачать не получилось: проверь интернет и место в телефоне.")}dling=false;home()};
+/* Шаги урока */
+function home(){const c=CAT.find(c=>c[0]==LES),d=CAT.find(c=>c[0]==dia(LN)),n=due().length,P=Q.findIndex(q=>q[0]=="mine")+1;
+ $("lt").textContent="Урок "+LN+(c||d?" · "+(c||d)[4]:"");
+ const R=Q.map((q,i)=>q[0]==LES&&q[1]=="learn"?[i,"Новые слова",pl(c[5],"слово","слова","слов")+": слушай и повторяй"]:q[0]==dia(LN)?[i,"Диалог",pl(d[5],"фраза","фразы","фраз")+": целиком и по одной"]:q[0]==LES?[i,"Проверка слов","Слышишь русский, говоришь по-китайски"]:q[0]=="mine"?n&&[i,"Повторить сегодня",pl(Math.min(n,20),"слово","слова","слов")+" пора вспомнить"]:i==P&&[i,"Прошлые уроки","Слова и диалоги, от нового к старому"]).filter(Boolean);
+ $("mh").textContent=R.length||c?$("mh").textContent:"В этом уроке нет новых слов. Когда появятся слова на повторение, они будут здесь.";$("list").innerHTML=R.map(([i,t,s])=>`<button class="set" data-i="${i}"><span><b>${esc(t)}</b><small>${s}</small></span><i>${Q[i][0]!="mine"&&st.done[Q[i].join()]==day()?"✓":"▶"}</i></button>`).join("")+(c?`<button class="set" data-i="v"><span><b>Произношение</b><small>Сравни себя с диктором. Не за рулём</small></span><i>🎙</i></button>`:"");
+ const p=st.pos[LES],i=p&&Q[p.i]?p.i:R.length?R[0][0]:-1,r=R.find(r=>r[0]==i);$("go").hidden=i<0;$("go").innerHTML=`▶ ${p?"Продолжить":"Начать"}<small>${r?r[1]+". ":""}Дальше всё пойдёт само</small>`;$("go").onclick=()=>play(i)}
+$("list").onclick=e=>{const b=e.target.closest("[data-i]");if(b)b.dataset.i=="v"?voice(LES):play(+b.dataset.i)};
 
 /* Произношение: диктор, твой голос, линия тона */
 let V=null,vi=0,ac=null,ref=null,me=null,node=null,busy=false;
@@ -178,8 +184,8 @@ function curve(){const c=$("cv"),k=devicePixelRatio||1,w=c.clientWidth,h=c.clien
  for(const[d,col]of[[ref,"--mut"],[me,"--red"]]){if(!d||d.length<3)continue;g.strokeStyle=s.getPropertyValue(col);g.lineWidth=6;g.beginPath();let on=false;d.forEach((p,i)=>{if(p==null)return on=false;const X=18+i/(d.length-1)*(w-36),Y=h/2-p/m*(h/2-18);on?g.lineTo(X,Y):g.moveTo(X,Y);on=true});g.stroke()}
  if(!all.length){g.fillStyle=s.getPropertyValue("--mut");g.font="16px sans-serif";g.textAlign="center";g.fillText("Здесь появится линия тона",w/2,h/2)}}
 const run=b=>new Promise(y=>{if(node)try{node.onended=null;node.stop()}catch(e){}node=ctx().createBufferSource();node.buffer=b;node.connect(ac.destination);node.onended=y;node.start()});
-let rb=null,mb=null;
-async function voice(id){ctx();fail("");try{const c=CAT.find(c=>c[0]==id);let it=id=="mine"?await mineItems():await pack(id);it=it.filter(x=>x.H||x.E);if(!it.length)throw 0;V={it,t:c?name(c)+" · "+c[4]:"Мои слова"};vi=0;$("home").hidden=true;$("vo").hidden=false;scrollTo(0,0);show()}catch(e){fail("Не получилось загрузить. Проверь интернет и нажми ещё раз.")}}
+let rb=null,mb=null,noMic=false;
+async function voice(id){ctx();fail("");try{const c=CAT.find(c=>c[0]==id);let it=await pack(id);it=it.filter(x=>x.H||x.E);if(!it.length)throw 0;V={it,t:c?name(c)+" · "+c[4]:"Мои слова"};vi=0;$("home").hidden=true;$("vo").hidden=false;scrollTo(0,0);show()}catch(e){fail("Не получилось загрузить. Проверь интернет и нажми ещё раз.")}}
 async function show(){const x=V.it[vi],w=!!x.H,k=vi;me=ref=rb=mb=null;$("vt").textContent=V.t;$("vn").textContent=`${vi+1} из ${V.it.length}`;$("vp").textContent=w?x.p:x.ep;$("vh").textContent=w?x.h:x.e;$("vh").className="hz"+((w?x.h:x.e).length>4?" s":"");$("vr").textContent=w?x.r:x.er;
  const t=w?tones(x.p):[];$("vs").textContent=t.length&&t.length<4?t.map(n=>n+"-й тон: "+TONE[n]).join(". ")+(t.join()=="3,3"?". Два третьих подряд: первый звучит как второй":""):"";$("vc").disabled=true;$("vb").disabled=!vi;$("verr").textContent="";curve();
  const c=x.H||x.E;try{const b=await dec(c.slice().buffer);if(k!=vi||!V)return;rb=b;ref=pitch(b);curve();if(!busy)run(b)}catch(e){$("verr").textContent="Этот браузер не смог открыть звук."}}
@@ -187,12 +193,12 @@ async function say(){if(busy||!rb)return;busy=true;let s=null;const k=vi,btn=$("
   if(node)try{node.stop()}catch(e){}const r=new MediaRecorder(s),ch=[];r.ondataavailable=e=>ch.push(e.data);const end=new Promise(y=>r.onstop=y);r.start();btn.textContent="Говори…";
   const stop=()=>r.state!="inactive"&&r.stop();btn.onclick=stop;setTimeout(stop,Math.min(9000,rb.duration*1000*1.6+1600));await end;s.getTracks().forEach(t=>t.stop());s=null;btn.textContent="Сравниваю…";
   mb=await dec(await new Blob(ch,{type:r.mimeType}).arrayBuffer());if(k!=vi)return;me=pitch(mb);curve();$("vc").disabled=false;$("verr").textContent=me.length<5?"Голос почти не слышно. Скажи ближе к телефону.":"";busy=false;btn.textContent="Сказать самому";btn.onclick=say;await cmp()}
- catch(e){$("verr").textContent=e.name=="NotAllowedError"?"Нет доступа к микрофону. Разреши его для этого сайта в настройках браузера.":e.name=="no"||e.name=="NotFoundError"?"Здесь нет микрофона. Открой страницу в Safari или Chrome.":"Запись не получилась, попробуй ещё раз."}
- finally{if(s)s.getTracks().forEach(t=>t.stop());busy=false;btn.textContent="Сказать самому";btn.onclick=say}}
+ catch(e){if(top!==window&&!s){noMic=true;$("verr").textContent="Notion не пускает к микрофону. Повторяй вслух за диктором здесь, а записать себя можно в браузере."}else $("verr").textContent=e.name=="NotAllowedError"?"Нет доступа к микрофону. Разреши его для этого сайта в настройках браузера.":e.name=="no"||e.name=="NotFoundError"?"Здесь нет микрофона. Открой страницу в Safari или Chrome.":"Запись не получилась, попробуй ещё раз."}
+ finally{if(s)s.getTracks().forEach(t=>t.stop());busy=false;btn.textContent=noMic?"Записать в браузере":"Сказать самому";btn.onclick=noMic?()=>window.open("doroga.html?v=1&les="+LES,"_blank"):say}}
 async function cmp(){if(!rb||!mb)return;const m=mb;await run(rb);await new Promise(y=>setTimeout(y,250));if(V&&mb==m)await run(m)}
 $("vm").onclick=say;$("vl").onclick=()=>rb&&run(rb);$("vc").onclick=cmp;$("vf").onclick=()=>{if(busy)return;vi=(vi+1)%V.it.length;show()};$("vb").onclick=()=>{if(busy||!vi)return;vi--;show()};
 $("vx").onclick=()=>{if(busy)return;if(node)try{node.stop()}catch(e){}V=null;$("vo").hidden=true;$("home").hidden=false;home()};
 
-fetch("p/cat.json").then(r=>r.json()).then(c=>{CAT=c;const q=new URLSearchParams(location.search),m=q.get("m"),l=+q.get("l");if(MODES[m])st.m=m;if(l>0&&l<7)st.l=l;home()}).catch(()=>fail("Не получилось загрузить список. Проверь интернет и обнови страницу."));
+Promise.all([fetch("p/cat.json").then(r=>r.json()),kr]).then(([c])=>{CAT=c;plan();home();if(VO&&has(LES))voice(LES)}).catch(()=>fail("Не получилось загрузить урок. Проверь интернет и открой его ещё раз."));
 sil().catch(()=>{});if("serviceWorker"in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});
 </script></body></html>
