@@ -2,6 +2,8 @@
 
 Карточки китайских слов и тренажёр письма иероглифов: https://nilludba.github.io/pandayuyan/
 
+`doroga.html` - слова и диалоги на слух без рук и тренажёр произношения. Наборы лежат в `p/`: один mp3 на набор и json с длинами клипов в кадрах, их собирает pack.py (исходники в файлах проекта, course-cards/src-doroga).
+
 Использованы открытые материалы:
 
 - Озвучка слов: Yue Tan и Chen Wang, [audio-cmn](https://github.com/hugolpz/audio-cmn) / Shtooka, CC BY-SA.
@@ -9,3 +11,5 @@
 - Письмо: [Hanzi Writer](https://github.com/chanind/hanzi-writer), MIT.
 - Часть примеров: [hsk3-vocabulary](https://hanzidrill.com), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
 - Распаковка данных: [tiny-inflate](https://github.com/foliojs/tiny-inflate), MIT.
+
+- Недостающие слова, примеры и диалоги в `p/`: синтез [Kokoro](https://github.com/hexgrad/kokoro), Apache 2.0; русский голос [Piper](https://github.com/OHF-Voice/piper1-gpl) dmitri, CC0. Записи audio-cmn там перекодированы и выровнены по громкости, условия CC BY-SA те же.

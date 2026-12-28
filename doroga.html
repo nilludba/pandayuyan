@@ -1,0 +1,198 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Китайский в дороге · panda.yuyan</title>
+<link rel="manifest" href="app.webmanifest"><link rel="apple-touch-icon" href="icon-180.png"><meta name="theme-color" content="#fffaf6" media="(prefers-color-scheme:light)"><meta name="theme-color" content="#14100f" media="(prefers-color-scheme:dark)">
+<!-- Записи отдельных слов: Yue Tan и Chen Wang, audio-cmn / Shtooka, CC BY-SA (громкость выровнена). Остальной китайский: Kokoro (Apache 2.0). Русский: Piper, голос dmitri (CC0). Часть примеров: hsk3-vocabulary, hanzidrill.com, CC BY 4.0. -->
+<style>
+:root{--bg:#fffaf6;--card:#fff;--fg:#1d1a1a;--mut:#6d625f;--line:#eadad3;--red:#c8231f;--on:#fff;--soft:#fbeee9}
+@media (prefers-color-scheme:dark){:root{--bg:#14100f;--card:#231d1c;--fg:#f7f1ef;--mut:#b3a8a4;--line:#3b312f;--red:#ff7a70;--on:#1b1010;--soft:#2b2220}}
+*{box-sizing:border-box}[hidden]{display:none!important}html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.4 -apple-system,"Segoe UI",Roboto,Inter,sans-serif}
+button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation;border:1px solid var(--line);background:var(--card);border-radius:14px}
+button:focus-visible,a:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+[lang=zh]{font-family:"PingFang SC","Noto Sans SC","Noto Sans CJK SC","Microsoft YaHei",sans-serif}
+.w{max-width:720px;margin:0 auto;padding:calc(14px + env(safe-area-inset-top)) 16px calc(24px + env(safe-area-inset-bottom))}
+h1{font-size:28px;line-height:1.15;margin:4px 0 14px}h2{font-size:18px;margin:22px 0 8px}
+.mut{color:var(--mut)}a{color:var(--red)}
+.main{background:var(--red);color:var(--on);border-color:transparent;font-weight:600}
+#go{width:100%;padding:18px 20px;text-align:left;font-size:21px;margin-bottom:10px}#go small{display:block;font-size:15px;font-weight:400}
+.seg{display:flex;gap:4px;background:var(--soft);padding:4px;border-radius:14px;margin:12px 0}
+.seg button{flex:1;border:0;background:none;padding:12px 4px;font-weight:600;color:var(--mut);border-radius:11px}
+.seg button.on{background:var(--card);color:var(--fg);box-shadow:0 1px 3px rgba(0,0,0,.15)}
+.lv button{padding:12px 0;font-size:16px}
+.set{display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:14px 16px;margin-bottom:8px;min-height:64px}
+.set b{display:block;font-weight:600}.set span{flex:1;min-width:0}.set small{color:var(--mut);font-size:15px}.set i{font-style:normal;color:var(--red);font-size:22px;width:26px;text-align:center}
+/* экран в дороге */
+#pl{position:fixed;inset:0;background:var(--bg);display:flex;flex-direction:column;padding:calc(10px + env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) calc(14px + env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left));gap:10px}
+.top{display:flex;align-items:center;gap:12px;flex:none}.top button{width:56px;height:56px;font-size:26px;flex:none}.top div{flex:1;min-width:0}.top b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.top small{color:var(--mut);font-size:15px}
+#scr{flex:1;min-height:0;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;gap:6px;overflow:hidden}
+#ph{font-size:20px;font-weight:600;color:var(--red);min-height:28px}
+#hz{font-size:min(30vw,26vh,190px);line-height:1.1}#hz.m{font-size:min(20vw,20vh,130px)}#hz.s{font-size:min(9.5vw,9vh,58px);line-height:1.25}
+#py{font-size:min(8vw,5vh,42px)}#py.s{font-size:min(5.4vw,3.6vh,28px);color:var(--mut)}#ru{font-size:min(7vw,4.4vh,34px);line-height:1.25}#ru.s{font-size:min(5.6vw,3.6vh,28px)}
+.bar{height:8px;border-radius:4px;background:var(--soft);flex:none;overflow:hidden}.bar i{display:block;height:100%;background:var(--red)}
+.ctl{display:flex;gap:10px;flex:none}.ctl button{flex:1;height:clamp(76px,15vh,120px);font-size:34px;border-radius:22px;display:grid;place-items:center}.ctl .main{flex:1.6}.ctl svg{width:44px;height:44px;fill:currentColor}
+.sub{display:flex;gap:10px;flex:none}.sub button{flex:1;min-height:58px;font-size:17px;font-weight:600;padding:4px 8px}.sub button.on{border-color:var(--red);color:var(--red)}
+@media (orientation:landscape) and (max-height:520px){#pl{display:grid;grid-template:auto 1fr auto auto/1.5fr 1fr;column-gap:20px}.top{grid-area:1/1/2/3}#scr{grid-area:2/1/5/2}#pl .bar{grid-area:4/2}.ctl{grid-area:2/2;align-self:end}.sub{grid-area:3/2}#hz{font-size:30vh}#hz.m{font-size:22vh}#hz.s{font-size:11vh}#py{font-size:9vh}#ru{font-size:8vh}#py.s,#ru.s{font-size:6.5vh}.ctl svg{width:34px;height:34px}.top button{height:46px}#ph{min-height:22px;font-size:17px}}
+/* произношение */
+#vo{text-align:center}#vo .hz{font-size:min(24vw,130px);line-height:1.15}#vo .hz.s{font-size:min(11vw,60px)}#vo .py{font-size:30px}#vo .tn{min-height:48px;color:var(--mut)}
+#vo canvas{width:100%;height:170px;background:var(--card);border:1px solid var(--line);border-radius:14px}
+.lg{display:flex;gap:18px;justify-content:center;font-size:15px;color:var(--mut);margin:6px 0 12px}.lg i{display:inline-block;width:22px;height:5px;border-radius:3px;vertical-align:middle;margin-right:6px}
+.btns{display:flex;gap:10px;margin-bottom:10px}.btns button{flex:1;min-height:66px;font-weight:600;font-size:18px;padding:6px}
+#err{background:var(--soft);border-radius:12px;padding:12px 14px;margin:10px 0}
+</style></head><body>
+<div class="w" id="home">
+<a href="index.html">‹ Все разделы</a>
+<h1>Китайский в дороге</h1>
+<button id="go" class="main"></button>
+<div id="err" role="alert" hidden></div>
+<div class="seg" id="mode" role="group" aria-label="Что делать"><button data-m="learn">Учить</button><button data-m="recall">Вспоминать</button><button data-m="text">Диалоги</button><button data-m="voice">Говорить</button></div>
+<div class="mut" id="mh"></div>
+<div class="seg lv" id="lv" role="group" aria-label="Уровень HSK"></div>
+<div id="list"></div>
+<button id="dl" class="set"></button>
+</div>
+<div id="pl" hidden>
+<div class="top"><button id="x" aria-label="Назад к списку">‹</button><div><b id="tt"></b><small id="nn"></small></div></div>
+<div id="scr" aria-live="off"><div id="ph"></div><div id="py"></div><div id="hz" lang="zh"></div><div id="ru"></div></div>
+<div class="bar" aria-hidden="true"><i id="pg"></i></div>
+<div class="ctl"><button id="pv" aria-label="Предыдущее"><svg viewBox="0 0 24 24"><path d="M5 5h3v14H5zM20 5v14L9 12z"/></svg></button><button id="pp" class="main" aria-label="Пауза"></button><button id="nx" aria-label="Следующее"><svg viewBox="0 0 24 24"><path d="M16 5h3v14h-3zM4 5v14l11-7z"/></svg></button></div>
+<div class="sub"><button id="hd"></button><button id="sp" aria-label="Скорость"></button></div>
+</div>
+<div class="w" id="vo" hidden>
+<div class="top" style="text-align:left"><button id="vx" aria-label="Назад к списку">‹</button><div><b id="vt"></b><small id="vn"></small></div></div>
+<div class="py" id="vp" style="margin-top:12px"></div><div class="hz" id="vh" lang="zh"></div><div id="vr"></div><div class="tn" id="vs"></div>
+<canvas id="cv" role="img" aria-label="Линия тона: диктор и ты"></canvas><div class="lg"><span><i style="background:var(--mut)"></i>диктор</span><span><i style="background:var(--red)"></i>ты</span></div>
+<div class="btns"><button id="vl">Послушать</button><button id="vm" class="main">Сказать самому</button></div>
+<div class="btns"><button id="vb">‹ Назад</button><button id="vc">Сравнить ещё раз</button><button id="vf">Дальше ›</button></div>
+<div id="verr" role="alert" class="mut"></div>
+</div>
+<audio id="au" preload="auto"></audio>
+<script>
+const $=s=>document.getElementById(s),F=.024,FB=144;
+const LS={get(k,d){try{const v=JSON.parse(localStorage.getItem(k));return v==null?d:v}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const pl=(n,a,b,c)=>n+" "+(n%10==1&&n%100!=11?a:n%10>1&&n%10<5&&(n%100<10||n%100>20)?b:c);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const MODES={learn:"Китайский, пауза на повтор, перевод, пример. После каждых пяти слов быстрая проверка.",recall:"Слышишь русский, говоришь по-китайски, потом слышишь ответ.",text:"Сначала весь диалог, потом по фразам с переводом и паузой, потом снова целиком.",voice:"Скажи слово и сравни с диктором на слух и по линии тона. Не для руля: здесь надо смотреть на экран."};
+let CAT=[],st=LS.get("pyRoad",{m:"learn",l:1,sp:1,last:null,done:{}}),cur=null,nextUp=null,au=$("au"),lock=null;
+const save=()=>LS.set("pyRoad",st),name=c=>(c[2]=="t"?"Слова ":"Урок ")+c[3];
+const fail=t=>{$("err").hidden=!t;$("err").textContent=t||""};
+
+/* Наборы: один mp3 на набор, внутри кадры по 24 мс, поэтому дорожку можно склеить прямо в телефоне. Так она играет и с погашенным экраном: таймеров нет. */
+const packs={},files=id=>{const v=CAT.find(c=>c[0]==id)[7];return[`p/${id}.json?v=${v}`,`p/${id}.mp3?v=${v}`]};
+function pack(id){return packs[id]||(packs[id]=Promise.all(files(id).map(u=>fetch(u))).then(async([a,b])=>{if(!a.ok||!b.ok)throw Error("нет файла");const it=await a.json(),bin=new Uint8Array(await b.arrayBuffer());let o=0;
+ return it.map((x,n)=>{const w=x.length>6,t=w?x.slice(0,6):[null,null,null,...x.slice(0,3)],c=(w?x.slice(6):x.slice(3)).map(n=>{const r=n?bin.subarray(o*FB,(o+n)*FB):null;o+=n;return r});return{h:t[0],p:t[1],r:t[2],e:t[3],ep:t[4],er:t[5],H:w?c[0]:null,R:w?c[1]:null,E:w?c[2]:c[0],ER:w?c[3]:c[1],id,n}})}).catch(e=>{delete packs[id];throw e}))}
+let quiet;const sil=()=>quiet||(quiet=fetch("p/silence.mp3").then(r=>r.arrayBuffer()).then(b=>new Uint8Array(b)).catch(e=>{quiet=null;throw e}));
+const len=c=>c?c.length/FB*F:0;
+function build(items,mode,sl){const seg=[],parts=[];let t=0;
+ const add=(c,i,ph,v)=>{if(!c)return;seg.push({t,i,ph,v});parts.push(c);t+=len(c)};
+ const gap=(s,i,ph,v)=>{const n=Math.round(s/F);if(ph)seg.push({t,i,ph,v});for(let k=n;k>0;k-=sl.length/FB)parts.push(k*FB<sl.length?sl.subarray(0,k*FB):sl);t+=n*F};
+ const learn=(x,i)=>{if(x.H){add(x.H,i,"Слушай","w");gap(len(x.H)+1.1,i,"Повтори вслух","w");add(x.R,i,"Перевод","w");gap(.4);add(x.H,i,"Слушай","w");gap(len(x.H)+1.1,i,"Повтори вслух","w")}else{add(x.R,i,"Новое слово","w");gap(.8)}
+  if(x.E){add(x.E,i,"Пример","e");gap(.5);add(x.ER,i,"Пример","e");gap(.5);add(x.E,i,"Пример","e")}gap(1.3)};
+ const rec=(x,i)=>{const c=x.H||x.E,q=x.H?x.R:x.ER,v=x.H?"w":"e";if(!c)return;add(q,i,"Скажи по-китайски",v+"?");gap(len(c)+2.2,i,"Скажи по-китайски",v+"?");add(c,i,"Ответ",v);gap(len(c)+.7,i,"Повтори вслух",v);add(c,i,"Ответ",v);gap(1)};
+ const all=()=>{items.forEach((x,i)=>{add(x.E,i,"Слушай","e");gap(.45)});gap(1.4)};
+ gap(.4,0,"Слушай",mode=="recall"?"w?":mode=="text"?"e":"w");
+ if(mode=="text"){all();items.forEach((x,i)=>{add(x.E,i,"Слушай","e");gap(len(x.E)*1.15+.9,i,"Повтори вслух","e");add(x.ER,i,"Перевод","e");gap(.5);add(x.E,i,"Слушай","e");gap(1.1)});all()}
+ else if(mode=="recall")items.forEach(rec);
+ else for(let a=0;a<items.length;a+=5){const g=items.slice(a,a+5);g.forEach((x,k)=>learn(x,a+k));g.forEach((x,k)=>rec(x,a+k))}
+ return{seg,dur:t,url:URL.createObjectURL(new Blob(parts,{type:"audio/mpeg"}))}}
+
+/* Мои слова: те же, что в карточках */
+const day=()=>{const d=new Date();return Math.floor((d-d.getTimezoneOffset()*6e4)/864e5)};
+let KEYS=null;const keys=()=>KEYS||(KEYS=fetch("p/keys.json").then(r=>r.json()).catch(e=>{KEYS=null;throw e}));
+const srs=()=>({A:LS.get("pyAsrs",{})||{},B:LS.get("pyBsrs",{})||{}});
+const mineN=()=>{const s=srs();return Object.keys(s.A).length+Object.keys(s.B).length};
+async function mineItems(){const K=await keys(),s=srs(),a=[];for(const c of"AB")for(const k in s[c])if(K[c][k])a.push([s[c][k][1],K[c][k]]);a.sort((x,y)=>x[0]-y[0]);
+ const pick=a.slice(0,20).map(x=>x[1]);return Promise.all(pick.map(async([id,i])=>(await pack(id))[i]))}
+function keyOf(x){for(const c of"AB")for(const k in KEYS2[c])if(KEYS2[c][k][0]==x.id&&KEYS2[c][k][1]==x.n)return[c,k]}
+let KEYS2={A:{},B:{}};keys().then(k=>KEYS2=k).catch(()=>{});
+
+async function load(id,mode){const c=CAT.find(c=>c[0]==id),items=id=="mine"?await mineItems():await pack(id);
+ if(!items.length)throw Error("Здесь пока пусто");return{id,mode,items,title:c?name(c)+" · "+c[4]:"Мои слова",...build(items,mode,await sil())}}
+const follow=(id,mode)=>{const l=CAT.filter(c=>mode=="text"?c[2]=="d":c[2]!="d"),i=l.findIndex(c=>c[0]==id);return i<0?null:(l[i+1]||null)};
+
+let loading=false;async function play(id,mode,ready){fail("");
+ try{if(!ready){loading=true;if(!au.src)au.src="p/silence.mp3";au.play().catch(()=>{});$("go").disabled=true}/* касание разрешает звук ещё до загрузки */
+  const n=ready||await load(id,mode);if(cur&&cur.url!=n.url)URL.revokeObjectURL(cur.url);cur=n;nextUp=null;loading=false;
+  au.src=cur.url;au.defaultPlaybackRate=au.playbackRate=st.sp;$("home").hidden=true;$("pl").hidden=false;
+  const from=st.last&&st.last.id==id&&st.last.m==mode&&!ready?st.last.t:0;if(from>5&&from<cur.dur-10){au.addEventListener("loadedmetadata",()=>{au.currentTime=from},{once:true})}
+  st.last={id,m:mode,t:0,title:cur.title};save();lastSeg=-1;draw();await au.play().catch(()=>{});awake()}
+ catch(e){fail(e.message=="Здесь пока пусто"?"Здесь пока пусто: сначала начни учить слова в карточках или отметь трудное слово в дороге.":"Не получилось загрузить. Проверь интернет и нажми ещё раз.")}
+ loading=false;$("go").disabled=false}
+
+let lastSeg=-1;const segAt=t=>{let a=0,b=cur.seg.length-1;while(a<b){const m=a+b+1>>1;cur.seg[m].t<=t+.02?a=m:b=m-1}return a};
+function draw(){if(!cur)return;const k=segAt(au.currentTime);$("pg").style.width=100*au.currentTime/cur.dur+"%";if(k==lastSeg)return;lastSeg=k;
+ const s=cur.seg[k],x=cur.items[s.i],w=s.v[0]=="w",ask=s.v[1]=="?",z=w?x.h:x.e;
+ $("ph").textContent=s.ph;$("tt").textContent=cur.title;$("nn").textContent=(w||cur.mode!="text"?"Слово ":"Фраза ")+(s.i+1)+" из "+cur.items.length;
+ $("hz").textContent=ask?"？":z;$("hz").className=ask?"m":z.length>5?"s":z.length>2?"m":"";
+ $("py").textContent=ask?"":w?x.p:x.ep;$("ru").textContent=w?x.r:x.er;$("py").className=$("ru").className=w?"":"s";
+ hard();if("mediaSession"in navigator&&window.MediaMetadata)navigator.mediaSession.metadata=new MediaMetadata({title:ask?(w?x.r:x.er):z+(w?"  "+x.p:""),artist:ask?"Скажи по-китайски":w?x.r:x.er,album:cur.title,artwork:[{src:new URL("icon-512.png",location.href).href,sizes:"512x512",type:"image/png"}]})}
+/* Следующий набор готовим заранее, чтобы он начался и с погашенным экраном */
+let preparing=null;async function prep(){if(!cur||nextUp||preparing||au.currentTime<cur.dur*.4)return;const c=follow(cur.id,cur.mode);if(!c)return;const from=cur;preparing=c[0];try{const n=await load(c[0],cur.mode);if(cur==from)nextUp=n;else URL.revokeObjectURL(n.url)}catch(e){}preparing=null}
+let saved=0;au.ontimeupdate=()=>{if(!cur||loading)return;draw();prep();if(Math.abs(au.currentTime-saved)>5){saved=au.currentTime;st.last={id:cur.id,m:cur.mode,t:saved,title:cur.title};save()}};
+au.onended=()=>{if(!cur||loading)return;st.done[cur.mode+cur.id]=1;st.last.t=0;save();if(nextUp)play(nextUp.id,nextUp.mode,nextUp);else{const c=follow(cur.id,cur.mode);if(c)play(c[0],cur.mode);else{au.currentTime=0;au.play().catch(()=>{})}}};
+const ic=()=>{$("pp").innerHTML=au.paused?'<svg viewBox="0 0 24 24"><path d="M6 4v16l14-8z"/></svg>':'<svg viewBox="0 0 24 24"><path d="M5 4h5v16H5zM14 4h5v16h-5z"/></svg>';$("pp").setAttribute("aria-label",au.paused?"Играть":"Пауза")};
+au.onplay=au.onpause=ic;ic();
+const toggle=()=>{if(au.paused){au.play().catch(()=>{});awake()}else au.pause()};
+function step(d){if(!cur)return;const k=segAt(au.currentTime),i=cur.seg[k].i;let a=k;while(a>0&&cur.seg[a-1].i==i)a--;
+ if(d>0){let b=k;while(b<cur.seg.length&&cur.seg[b].i==i)b++;if(b>=cur.seg.length)return void(au.currentTime=Math.max(0,cur.dur-.1));a=b}
+ else if(au.currentTime-cur.seg[a].t<2.5&&a>0){a--;const j=cur.seg[a].i;while(a>0&&cur.seg[a-1].i==j)a--}
+ au.currentTime=cur.seg[a].t+.01;lastSeg=-1;draw();if(au.paused)toggle()}
+async function awake(){try{if(navigator.wakeLock&&!document.hidden)lock=await navigator.wakeLock.request("screen")}catch(e){}}
+document.addEventListener("visibilitychange",()=>{if(!document.hidden&&!au.paused)awake()});
+if("mediaSession"in navigator)for(const[k,f]of[["play",toggle],["pause",()=>au.pause()],["nexttrack",()=>step(1)],["previoustrack",()=>step(-1)]])try{navigator.mediaSession.setActionHandler(k,f)}catch(e){}
+$("pp").onclick=toggle;$("nx").onclick=()=>step(1);$("pv").onclick=()=>step(-1);
+$("x").onclick=()=>{au.pause();if(lock)lock.release().catch(()=>{});if(cur){st.last={id:cur.id,m:cur.mode,t:au.currentTime,title:cur.title};save()}$("pl").hidden=true;$("home").hidden=false;home()};
+$("sp").onclick=()=>{st.sp={1:1.2,1.2:.8,.8:1}[st.sp]||1;au.defaultPlaybackRate=au.playbackRate=st.sp;save();speed()};
+const speed=()=>$("sp").textContent="Скорость "+({1:"обычная",1.2:"быстрая",.8:"медленная"}[st.sp]);speed();
+/* Трудное слово: уходит в карточки, в «Сегодня» */
+function hard(){const x=cur&&cur.items[cur.seg[Math.max(0,lastSeg)].i];$("hd").hidden=!x||!x.h;if(!x||!x.h)return;const k=keyOf(x),s=k&&srs()[k[0]][k[1]],on=!!s&&s[0]==0;$("hd").textContent=on?"Трудное ✓":"Трудное слово";$("hd").className=on?"on":"";$("hd").onclick=()=>{if(!k)return;const a=srs()[k[0]];if(on)delete a[k[1]];else a[k[1]]=[0,day()];LS.set("py"+k[0]+"srs",a);hard()}}
+
+/* Список */
+function home(){document.querySelectorAll("#mode button").forEach(b=>{b.className=b.dataset.m==st.m?"on":"";b.setAttribute("aria-pressed",b.dataset.m==st.m)});$("mh").textContent=MODES[st.m];
+ $("lv").innerHTML=[1,2,3,4,5,6].map(l=>`<button data-l="${l}" class="${l==st.l?"on":""}" aria-pressed="${l==st.l}">HSK ${l}</button>`).join("");
+ const L=CAT.filter(c=>c[1]==st.l&&(st.m=="text")==(c[2]=="d")),row=c=>`<button class="set" data-id="${c[0]}"><span><b>${esc(name(c)+" · "+c[4])}</b><small>${c[2]=="d"?pl(c[5],"фраза","фразы","фраз"):pl(c[5],"слово","слова","слов")}</small></span><i>${st.done[st.m+c[0]]?"✓":"▶"}</i></button>`;
+ const n=mineN(),mine=st.m!="text"&&n?`<button class="set" data-id="mine"><span><b>Мои слова</b><small>${pl(Math.min(n,20),"слово","слова","слов")}: трудные и из карточек</small></span><i>▶</i></button>`:"";
+ const u=L.filter(c=>c[2]!="t"),t=L.filter(c=>c[2]=="t");$("list").innerHTML=(L.length?"":`<p class="mut">Слова этого уровня ещё озвучиваются, скоро появятся.</p>`)+mine+(u.length?`<h2>${st.m=="text"?"Диалоги уроков":"Слова уроков"}</h2>`+u.map(row).join(""):"")+(t.length?`<h2>Слова по темам</h2>`+t.map(row).join(""):"");
+ const f=CAT[0],la=st.last;$("go").hidden=!f;if(f)$("go").innerHTML=la?`▶ Продолжить<small>${esc(la.title)}</small>`:`▶ Начать<small>${esc(name(f)+" · "+f[4])}</small>`;$("go").onclick=()=>la?play(la.id,la.m):play(f[0],"learn");
+ const lv=CAT.filter(c=>c[1]==st.l),mb=Math.round(lv.reduce((a,c)=>a+c[6],0)),dn=(st.dl||{})[st.l];$("dl").hidden=!lv.length||!("caches"in window);$("dl").innerHTML=`<span><b>${dn?"HSK "+st.l+" есть в телефоне":"Скачать HSK "+st.l+" в телефон"}</b><small>${dn?"Работает без интернета":mb+" МБ, потом работает без интернета"}</small></span><i>${dn?"✓":"↓"}</i>`}
+$("mode").onclick=e=>{const m=e.target.dataset.m;if(m){st.m=m;save();home()}};
+$("lv").onclick=e=>{const l=e.target.dataset.l;if(l){st.l=+l;save();home()}};
+$("list").onclick=e=>{const b=e.target.closest("[data-id]");if(b)st.m=="voice"?voice(b.dataset.id):play(b.dataset.id,st.m)};
+let dling=false;$("dl").onclick=async()=>{if(dling)return;dling=true;const l=st.l,b=$("dl").querySelector("b");try{const c=await caches.open("packs1"),S=CAT.filter(x=>x[1]==l),u=["p/cat.json","p/keys.json","p/silence.mp3",...S.flatMap(x=>files(x[0]))];
+ for(let i=0;i<u.length;i++){if(!await c.match(u[i]))await c.add(u[i]);b.textContent=`Скачиваю HSK ${l}: ${Math.round(100*(i+1)/u.length)}%`}st.dl={...(st.dl||{}),[l]:1};save();fail("")}catch(e){fail("Скачать не получилось: проверь интернет и место в телефоне.")}dling=false;home()};
+
+/* Произношение: диктор, твой голос, линия тона */
+let V=null,vi=0,ac=null,ref=null,me=null,node=null,busy=false;
+const ctx=()=>{ac=ac||new(window.AudioContext||window.webkitAudioContext)();if(ac.state!="running")ac.resume();return ac};
+const dec=b=>new Promise((y,n)=>ctx().decodeAudioData(b,y,n));
+const TONE={1:"высокий и ровный",2:"вверх, как вопрос «а?»",3:"низко вниз, потом чуть вверх",4:"резко вниз, как приказ",0:"лёгкий и короткий"};
+function tones(p){const o=[];for(const c of p.normalize("NFD")){const t={"\u0304":1,"\u0301":2,"\u030c":3,"\u0300":4}[c];if(t)o.push(t)}return o}
+/* основной тон: нормированная автокорреляция, 70–450 Гц */
+function pitch(buf){const sr0=buf.sampleRate,d=buf.getChannelData(0),q=Math.max(1,Math.floor(sr0/11025)),sr=sr0/q,x=new Float32Array(Math.floor(d.length/q));for(let i=0;i<x.length;i++){let s=0;for(let j=0;j<q;j++)s+=d[i*q+j];x[i]=s/q}
+ const W=Math.round(.035*sr),H=Math.round(.01*sr),lo=Math.floor(sr/450),hi=Math.ceil(sr/70),o=[];let mx=0;const E=[];for(let a=0;a+W+hi<x.length;a+=H){let e=0;for(let i=0;i<W;i++)e+=x[a+i]*x[a+i];E.push(e);mx=Math.max(mx,e)}
+ E.forEach((e,k)=>{if(e<mx*.012)return o.push(0);const a=k*H,r=[];let best=0;for(let l=lo;l<=hi;l++){let s=0,n=0;for(let i=0;i<W;i++){s+=x[a+i]*x[a+i+l];n+=x[a+i+l]*x[a+i+l]}r[l]=s/Math.sqrt(e*n+1e-9);if(r[l]>best)best=r[l]}
+  if(best<.6)return o.push(0);let l=lo;while(l<hi&&!(r[l]>.88*best&&r[l]>=(r[l-1]||0)&&r[l]>=r[l+1]))l++;o.push(12*Math.log2(sr/l/100))});
+ const v=o.filter(Boolean).sort((a,b)=>a-b),m=v[v.length>>1]||0;let r=o.map(p=>p&&Math.abs(p-m)<14?p-m:null);r=r.map((p,i)=>{if(p==null)return p;const n=[r[i-2],r[i-1],p,r[i+1],r[i+2]].filter(z=>z!=null).sort((a,b)=>a-b);return n.length<3?null:n[n.length>>1]});
+ for(let i=0;i<r.length;){let j=i;while(j<r.length&&(r[j]==null)==(r[i]==null))j++;if(r[i]!=null&&j-i<5)r.fill(null,i,j);i=j}/* короткие обрывки: шум */
+ let a=r.findIndex(z=>z!=null),b=r.length-1;while(b>a&&r[b]==null)b--;return a<0?[]:r.slice(a,b+1)}
+function curve(){const c=$("cv"),k=devicePixelRatio||1,w=c.clientWidth,h=c.clientHeight;c.width=w*k;c.height=h*k;const g=c.getContext("2d"),s=getComputedStyle(document.documentElement);g.scale(k,k);g.clearRect(0,0,w,h);g.lineCap=g.lineJoin="round";
+ const all=[...(ref||[]),...(me||[])].filter(z=>z!=null),m=Math.max(5,...all.map(Math.abs));
+ for(const[d,col]of[[ref,"--mut"],[me,"--red"]]){if(!d||d.length<3)continue;g.strokeStyle=s.getPropertyValue(col);g.lineWidth=6;g.beginPath();let on=false;d.forEach((p,i)=>{if(p==null)return on=false;const X=18+i/(d.length-1)*(w-36),Y=h/2-p/m*(h/2-18);on?g.lineTo(X,Y):g.moveTo(X,Y);on=true});g.stroke()}
+ if(!all.length){g.fillStyle=s.getPropertyValue("--mut");g.font="16px sans-serif";g.textAlign="center";g.fillText("Здесь появится линия тона",w/2,h/2)}}
+const run=b=>new Promise(y=>{if(node)try{node.onended=null;node.stop()}catch(e){}node=ctx().createBufferSource();node.buffer=b;node.connect(ac.destination);node.onended=y;node.start()});
+let rb=null,mb=null;
+async function voice(id){ctx();fail("");try{const c=CAT.find(c=>c[0]==id);let it=id=="mine"?await mineItems():await pack(id);it=it.filter(x=>x.H||x.E);if(!it.length)throw 0;V={it,t:c?name(c)+" · "+c[4]:"Мои слова"};vi=0;$("home").hidden=true;$("vo").hidden=false;scrollTo(0,0);show()}catch(e){fail("Не получилось загрузить. Проверь интернет и нажми ещё раз.")}}
+async function show(){const x=V.it[vi],w=!!x.H,k=vi;me=ref=rb=mb=null;$("vt").textContent=V.t;$("vn").textContent=`${vi+1} из ${V.it.length}`;$("vp").textContent=w?x.p:x.ep;$("vh").textContent=w?x.h:x.e;$("vh").className="hz"+((w?x.h:x.e).length>4?" s":"");$("vr").textContent=w?x.r:x.er;
+ const t=w?tones(x.p):[];$("vs").textContent=t.length&&t.length<4?t.map(n=>n+"-й тон: "+TONE[n]).join(". ")+(t.join()=="3,3"?". Два третьих подряд: первый звучит как второй":""):"";$("vc").disabled=true;$("vb").disabled=!vi;$("verr").textContent="";curve();
+ const c=x.H||x.E;try{const b=await dec(c.slice().buffer);if(k!=vi||!V)return;rb=b;ref=pitch(b);curve();if(!busy)run(b)}catch(e){$("verr").textContent="Этот браузер не смог открыть звук."}}
+async function say(){if(busy||!rb)return;busy=true;let s=null;const k=vi,btn=$("vm");try{ctx();if(!navigator.mediaDevices||!window.MediaRecorder)throw{name:"no"};s=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:true,autoGainControl:true}});
+  if(node)try{node.stop()}catch(e){}const r=new MediaRecorder(s),ch=[];r.ondataavailable=e=>ch.push(e.data);const end=new Promise(y=>r.onstop=y);r.start();btn.textContent="Говори…";
+  const stop=()=>r.state!="inactive"&&r.stop();btn.onclick=stop;setTimeout(stop,Math.min(9000,rb.duration*1000*1.6+1600));await end;s.getTracks().forEach(t=>t.stop());s=null;btn.textContent="Сравниваю…";
+  mb=await dec(await new Blob(ch,{type:r.mimeType}).arrayBuffer());if(k!=vi)return;me=pitch(mb);curve();$("vc").disabled=false;$("verr").textContent=me.length<5?"Голос почти не слышно. Скажи ближе к телефону.":"";busy=false;btn.textContent="Сказать самому";btn.onclick=say;await cmp()}
+ catch(e){$("verr").textContent=e.name=="NotAllowedError"?"Нет доступа к микрофону. Разреши его для этого сайта в настройках браузера.":e.name=="no"||e.name=="NotFoundError"?"Здесь нет микрофона. Открой страницу в Safari или Chrome.":"Запись не получилась, попробуй ещё раз."}
+ finally{if(s)s.getTracks().forEach(t=>t.stop());busy=false;btn.textContent="Сказать самому";btn.onclick=say}}
+async function cmp(){if(!rb||!mb)return;const m=mb;await run(rb);await new Promise(y=>setTimeout(y,250));if(V&&mb==m)await run(m)}
+$("vm").onclick=say;$("vl").onclick=()=>rb&&run(rb);$("vc").onclick=cmp;$("vf").onclick=()=>{if(busy)return;vi=(vi+1)%V.it.length;show()};$("vb").onclick=()=>{if(busy||!vi)return;vi--;show()};
+$("vx").onclick=()=>{if(busy)return;if(node)try{node.stop()}catch(e){}V=null;$("vo").hidden=true;$("home").hidden=false;home()};
+
+fetch("p/cat.json").then(r=>r.json()).then(c=>{CAT=c;const q=new URLSearchParams(location.search),m=q.get("m"),l=+q.get("l");if(MODES[m])st.m=m;if(l>0&&l<7)st.l=l;home()}).catch(()=>fail("Не получилось загрузить список. Проверь интернет и обнови страницу."));
+sil().catch(()=>{});if("serviceWorker"in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});
+</script></body></html>
